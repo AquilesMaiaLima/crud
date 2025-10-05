@@ -29,7 +29,8 @@ class ProdutoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        produto::create($request->all());
+        return redirect()->route('produtos.index');
     }
 
     /**
@@ -45,7 +46,8 @@ class ProdutoController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $produto = Produto::findOrFail($id);
+        return view('produtos.edit', compact('produto'));
     }
 
     /**
@@ -53,7 +55,9 @@ class ProdutoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $produto = Produto::findOrFail($id);
+        $produto->update($request->all());
+        return redirect()->route('produtos.index');
     }
 
     /**
@@ -61,6 +65,8 @@ class ProdutoController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $produto = Produto::findOrFail($id);
+        $produto->delete();
+        return redirect()->route('produtos.index');
     }
 }

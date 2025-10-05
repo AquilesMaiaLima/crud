@@ -12,8 +12,8 @@
         <label for="nome">Nome:</label>
         <input type="text" id="nome" name="nome" required>
         <br>
-        <label for="preco">Preço:</label>
-        <input type="number" id="preco" name="preco" step="0.01" required>
+        <label for="valor">Valor:</label>
+        <input type="number" id="valor" name="valor" step="0.01" required>
         <br>
         <button type="submit">Salvar</button>
 </body>
