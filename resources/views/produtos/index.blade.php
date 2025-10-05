@@ -12,5 +12,6 @@
             <li>{{ $produto->nome }} - R$ {{ $produto->valor }}</li>
         @endforeach
     </ul>
+    <a href="{{ route('produtos.create') }}">Cadastrar novo produto</a>
 </body>
 </html>
